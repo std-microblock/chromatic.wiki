@@ -301,7 +301,7 @@ let hijackLogs = await window.betterncm_native.app.getSucceededHijacks();
 console.log(hijackLogs);
 ```
 
-## utils 模块
+### utils 模块
 
 ### utils.waitForElement
 
