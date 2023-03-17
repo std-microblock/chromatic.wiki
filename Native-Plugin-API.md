@@ -1,4 +1,4 @@
-## BetterNCM Native Plugin API
+## BetterNCM Native Plugin API (C)
 
 BetterNCM Native Plugin API 是为 BetterNCM 提供本地插件支持的 API，支持 C++ 编写的本地插件。
 
