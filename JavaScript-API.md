@@ -1,4 +1,4 @@
-## Javascript API 文档 (C)
+# Javascript API 文档 (C)
 
 ### ncm 模块
 
@@ -122,7 +122,7 @@
 - `path`: 指定的文件或文件夹路径。
 - `returns`: 是否成功。
 
-## BetterNCM Native API (C)
+# BetterNCM Native API (C)
 
 BetterNCM Native API 是 BetterNCM 插件开发的一部分，提供了一系列与系统交互的功能。这些功能包括文件读取、写入、重命名等等。以下是可用的 API 列表。
 
