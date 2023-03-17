@@ -1,5 +1,396 @@
+# 其他工具
+
+## dom
+
+简易的创建一个元素的函数。
+
+参数：
+
+- tag: 元素类型。
+- settings: 元素的属性键值对。
+- children: 元素的子元素，按顺序添加。
+
+返回值：
+
+- 返回创建的元素对象。
+
+使用方法：
+
+```javascript
+let myDiv = dom('div', {class: 'my-div'}, 
+    dom('p', {}, 'Hello!'),
+    dom('p', {}, 'World!')
+);
+```
+
+
 # HTTP API (C)
 传统的通过 HTTP 调用的异步 API
+
+## app 模块
+
+### app.exec
+
+执行指定的程序。
+
+参数：
+
+- cmd: 需要执行的指令。
+- elevate: 是否使用管理员权限运行。
+- showWindow: 是否显示控制台窗口。
+
+返回值：
+
+- 返回布尔值表示是否执行成功。
+
+使用方法：
+
+```javascript
+let result = await window.betterncm_native.app.exec('taskkill /IM ncm.exe');
+console.log(result);
+```
+
+### app.getBetterNCMVersion
+
+获取当前 BetterNCM 的版本号。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回字符串表示当前 BetterNCM 的版本号。
+
+使用方法：
+
+```javascript
+let version = await window.betterncm_native.app.getBetterNCMVersion();
+console.log(version);
+```
+
+### app.takeBackgroundScreenshot
+
+全屏截图。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回截图的 Blob 数据。
+
+使用方法：
+
+```javascript
+let blobData = await window.betterncm_native.app.takeBackgroundScreenshot();
+```
+
+### app.getNCMWinPos
+
+获取网易云窗口位置。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 网易云音乐窗口位置
+```javascript
+{ x: number; y: number }
+```
+
+使用方法：
+
+```javascript
+let winPos = await window.betterncm_native.app.getNCMWinPos();
+console.log(winPos);
+```
+
+### app.reloadPlugins
+
+重新解压所有插件。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回布尔值表示是否执行成功。
+
+使用方法：
+
+```javascript
+let result = await window.betterncm_native.app.reloadPlugins();
+console.log(result);
+```
+
+### app.getDataPath
+
+获取目前 BetterNCM 数据目录。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回字符串表示数据目录路径。
+
+使用方法：
+
+```javascript
+let dataPath = await window.betterncm_native.app.getDataPath();
+console.log(dataPath);
+```
+
+### app.readConfig
+
+读取 BetterNCM 设置。
+
+参数：
+
+- key: 键。
+- defaultValue: 默认值。
+
+返回值：
+
+- 返回字符串表示读取到的值。
+
+使用方法：
+
+```javascript
+let configValue = await window.betterncm_native.app.readConfig('theme', 'dark');
+console.log(configValue);
+```
+
+### app.writeConfig
+
+设置 BetterNCM 设置。
+
+参数：
+
+- key: 键。
+- value: 值。
+
+返回值：
+
+- 返回布尔值表示是否执行成功。
+
+使用方法：
+
+```javascript
+let result = await window.betterncm_native.app.writeConfig('theme', 'light');
+console.log(result);
+```
+
+### app.getNCMPath
+
+获取网易云安装目录。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回字符串表示安装目录。
+
+使用方法：
+
+```javascript
+let ncmPath = await window.betterncm_native.app.getNCMPath();
+console.log(ncmPath);
+```
+
+### app.showConsole
+
+打开网易云主进程的Console。
+
+参数：
+
+- show: 是否显示Console窗口，默认为true。
+
+返回值：
+
+- 返回布尔值表示是否执行成功。
+
+使用方法：
+
+```javascript
+let result = await window.betterncm_native.app.showConsole(false);
+console.log(result);
+```
+
+### app.setRoundedCorner
+
+设置Win11 DWM圆角开启状态。
+
+参数：
+ - enable: 是否开启圆角，默认为true。
+
+返回值：
+
+- 返回布尔值表示是否执行成功。
+
+使用方法：
+
+```javascript
+let result = await window.betterncm_native.app.setRoundedCorner(false);
+console.log(result);
+```
+
+### app.openFileDialog
+
+打开一个选择文件对话框。
+
+参数：
+
+- filter: 要筛选的文件类型。
+- initialDir: 对话框初始地址。
+
+返回值：
+
+- 返回字符串表示选择的文件地址，若未选择则为空字符串。
+
+使用方法：
+
+```javascript
+let filePath = await window.betterncm_native.app.openFileDialog('.mp3', 'C:\\Users\\username\\Music');
+console.log(filePath);
+```
+
+### app.isLightTheme
+
+获取当前主题是否为亮色主题。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回布尔值表示当前主题是否为亮色主题。
+
+使用方法：
+
+```javascript
+let isLight = await window.betterncm_native.app.isLightTheme();
+console.log(isLight);
+```
+
+### app.getSucceededHijacks
+
+获取执行成功的 Hijack 日志。
+
+参数：
+
+- 无。
+
+返回值：
+
+- 返回字符串数组表示 Hijack 日志。
+
+使用方法：
+
+```javascript
+let hijackLogs = await window.betterncm_native.app.getSucceededHijacks();
+console.log(hijackLogs);
+```
+
+## utils 模块
+
+### utils.waitForElement
+
+等待指定的元素加载完成。
+
+参数：
+
+- selector: 元素选择器。
+- interval: 检测间隔时间，默认为100毫秒。
+
+返回值：
+
+- 返回一个 Promise 对象，异步返回元素对象或者 null。
+
+使用方法：
+
+```javascript
+let element = await window.betterncm_native.utils.waitForElement('#element_id');
+console.log(element);
+```
+
+### utils.debounce
+
+将指定的函数做防抖处理。
+
+参数：
+
+- callback: 需要被调用的回调函数。
+- waitTime: 需要等待多长时间，单位毫秒。
+
+返回值：
+
+- 返回被包装后的防抖函数。
+
+使用方法：
+
+```javascript
+function handleResize() {
+	// do something
+}
+let debouncedResize = window.betterncm_native.utils.debounce(handleResize, 500);
+window.addEventListener('resize', debouncedResize);
+```
+
+### utils.waitForFunction
+
+重复调用某函数，直到其返回任意真值，并返回该真值。
+
+参数：
+
+- func: 函数
+- interval: 重复调用时间间隔，默认为100毫秒。
+
+返回值：
+
+- 返回 Promise 对象，异步返回 `func` 函数的返回值。
+
+使用方法：
+
+```javascript
+let result = await window.betterncm_native.utils.waitForFunction(() => {
+    let element = document.querySelector('#element_id');
+    if (element && element.textContent == 'Ready') {
+        return true;
+    }
+});
+console.log(result);
+```
+
+### utils.delay
+
+创建一个将在一定时间后 resolve 的 Promise。
+
+参数：
+
+- ms: 延迟时间，以毫秒为单位。
+
+返回值：
+
+- 返回 Promise 对象，将在 `ms` 毫秒后 resolve。
+
+使用方法：
+
+```javascript
+await window.betterncm_native.utils.delay(1000);
+console.log('1 second passed');
+```
+
+
 
 ### ncm 模块
 
