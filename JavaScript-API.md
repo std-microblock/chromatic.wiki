@@ -301,7 +301,7 @@ let hijackLogs = await window.betterncm_native.app.getSucceededHijacks();
 console.log(hijackLogs);
 ```
 
-### utils 模块
+## utils 模块
 
 ### utils.waitForElement
 
@@ -392,7 +392,7 @@ console.log('1 second passed');
 
 
 
-### ncm 模块
+## ncm 模块
 
 #### findNativeFunction(obj: Object, identifiers: string)
 
@@ -432,7 +432,7 @@ console.log('1 second passed');
 
 - `returns`: NCM 的 build 号。
 
-### fs 模块
+## fs 模块
 
 #### readDir(folderPath: string)
 
