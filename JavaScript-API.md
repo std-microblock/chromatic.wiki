@@ -1,4 +1,5 @@
-# Javascript API 文档 (C)
+# HTTP API (C)
+传统的通过 HTTP 调用的异步 API
 
 ### ncm 模块
 
