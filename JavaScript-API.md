@@ -17,7 +17,7 @@
 使用方法：
 
 ```javascript
-let myDiv = dom('div', {class: 'my-div'}, 
+let myDiv = dom('div', {class: ['my-div']}, 
     dom('p', {innerText:'Hello!'}),
     dom('p', {innerText:'World!'})
 );
