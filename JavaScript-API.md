@@ -18,8 +18,8 @@
 
 ```javascript
 let myDiv = dom('div', {class: 'my-div'}, 
-    dom('p', {}, 'Hello!'),
-    dom('p', {}, 'World!')
+    dom('p', {innerText:'Hello!'}),
+    dom('p', {innerText:'World!'})
 );
 ```
 
