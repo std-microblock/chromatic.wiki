@@ -14,4 +14,4 @@
 
 （如：`https://raw.githubusercontent.com/ReviveUnblockNCMInstaller/RevivedUnblockInstaller/master/`）
 
-![image](https://user-images.githubusercontent.com/66859419/230757015-fb0b3877-e1b0-48e3-8fbc-2c2da20f3791.png)
+![image](https://user-images.githubusercontent.com/66859419/230757041-a3ad6fbd-a307-4cd3-9d5b-75d20f88d7ba.png)
